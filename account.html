@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-StUQBxHYogJRZRm+Cg5HKJcL9gFl9CcA0GzHpGal5UY='; style-src 'sha256-UV/nRwL+DRCPvrQc59IWAOW1OZMEw3eoJBoA29Xkajc='; img-src 'self'; connect-src https://qoknunszzucxoqrwmbuw.supabase.co/functions/v1/ma-portal/; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>账号中心 · 并购案例库</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>#gate,#gate *{box-sizing:border-box}
+#gate [hidden],#gate[hidden]{display:none!important}
+#gate{
+  display:grid;grid-template-columns:minmax(0,52fr) minmax(470px,48fr);min-height:100vh;min-height:100svh;
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;background:white;color:#152843;color-scheme:light;
+}
+#gate :where(h1,h2,p){margin:0}
+#gate .gate-art{
+  position:relative;isolation:isolate;overflow:hidden;padding:clamp(40px,7vh,88px) clamp(40px,6vw,120px);
+  background:radial-gradient(ellipse at 73% 78%,#3673b8 0,transparent 57%),linear-gradient(129deg,#091b35 0%,#113464 67%,#183f75 100%);color:#fff;
+}
+#gate .gate-wordmark{display:flex;align-items:center;gap:16px;font-size:13px;line-height:1;font-weight:600;letter-spacing:.185em;color:#e1edff}
+#gate .gate-wordmark svg{flex:none;display:block}
+#gate .gate-name{position:absolute;top:24.5%;left:clamp(40px,6vw,120px)}
+#gate h1{font-weight:620;font-size:clamp(38px,4.05vw,80px);letter-spacing:.055em;line-height:1.28}
+#gate .gate-name p{margin-top:16px;letter-spacing:.16em;font-size:clamp(16px,1.35vw,23px);color:#c1d8f8}
+#gate .gate-city{display:block;position:absolute;bottom:-1px;left:0;width:100%;height:55%;z-index:-1;pointer-events:none}
+#gate h1 small{display:inline-block;vertical-align:middle;margin-bottom:.42em;padding:.34em .62em;border-radius:6px;border:1px solid #b4d5ff70;color:#e2efff;background:#a3caff16;font-size:clamp(12px,1.02vw,18px);font-weight:550;letter-spacing:.09em;white-space:nowrap}
+#gate .gate-side{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(36px,6vh,68px) clamp(36px,4vw,80px)}
+#gate .gate-box{width:min(100%,396px)}
+#gate h2{font-size:clamp(28px,2.2vw,36px);line-height:1.36;font-weight:680;letter-spacing:.02em}
+#gate .gate-intro{color:#5d7087;margin-top:9px;text-wrap:pretty}
+#gate form{margin-top:32px}
+#gate .gate-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 14px}
+#gate .gate-field{grid-column:1/-1;min-width:0}
+#gate .gate-half{grid-column:span 1}
+#gate label{display:block;font-size:14px;font-weight:600;line-height:1.45;margin:0 0 7px;color:#233954}
+#gate input,#gate button{font:inherit;margin:0;appearance:none;-webkit-appearance:none;transition:background-color .15s,border-color .15s,box-shadow .15s}
+#gate input{display:block;width:100%;min-width:0;color:#142740;background:#fff;border:1px solid #c9d3e1;border-radius:9px;padding:0 14px;height:52px;line-height:normal;font-size:16px}
+#gate input::placeholder{color:#738198;font-size:14px;opacity:1}
+#gate input:hover:not(:disabled){border-color:#8fa6c6}
+#gate input:focus:not(:disabled){outline:none;border-color:#2f69cf;box-shadow:0 0 0 3px #2764d51a}
+#gate input[aria-invalid=true]:not(:disabled){border-color:#b13937}
+#gate input[aria-invalid=true]:focus{box-shadow:0 0 0 3px #b1393720}
+#gate .gate-secret{position:relative}
+#gate .gate-secret input{padding-right:64px}
+#gate button{display:flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:9px;background:none;padding:0 12px;min-height:44px;font-weight:550;cursor:pointer;color:#2059bb}
+#gate button:focus-visible{outline:3px solid #347ae0;outline-offset:3px}
+#gate button:disabled,#gate input:disabled{cursor:default;opacity:.62}
+#gate[aria-busy=true] button:disabled{cursor:progress}
+#gate .gate-reveal{position:absolute;top:50%;transform:translateY(-50%);right:5px;min-height:38px;font-size:14px;border-radius:6px;color:#34557f}
+#gate #gate-submit{margin-top:26px;background:#2059bb;color:white;min-height:52px;font-size:16px;font-weight:600;width:100%;box-shadow:0 2px 4px #1249921f}
+#gate #gate-submit:hover:not(:disabled){background:#154ca8}
+#gate #gate-submit:active:not(:disabled){background:#143e84}
+#gate .gate-actions{display:grid;gap:9px;margin-top:14px;justify-items:center}
+#gate #gate-apply{width:100%;min-height:48px;border:1px solid #c2d3ed}
+#gate #gate-back{width:100%}
+#gate #gate-setup{margin-top:10px;min-height:32px;color:#66768d;font-weight:450;font-size:13px}
+#gate .gate-reveal:hover:not(:disabled),#gate .gate-actions button:hover:not(:disabled){background:#eff4fb;color:#174fba}
+#gate #gate-error,#gate #gate-message{margin-top:14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#gate #gate-error{color:#a42a2a}
+#gate #gate-message{padding:12px 14px;border-radius:8px;color:#215391;background:#eff5ff}
+#gate #gate-message[data-success=true]{color:#155947;background:#eaf7f2}
+#gate #gate-help,#gate #gate-privacy{margin-top:10px;color:#5f7189;font-size:13px;line-height:1.6}
+#gate #gate-error:not([hidden])+#gate-submit{margin-top:14px}
+#gate:not([data-step=login]) form{margin-top:22px}
+#gate:not([data-step=login]) .gate-fields{row-gap:14px}
+#gate:not([data-step=login]) input{height:46px}
+#gate:not([data-step=login]) #gate-submit{margin-top:18px;min-height:48px}
+#gate:not([data-step=login]) .gate-actions{margin-top:6px}
+@media(max-width:880px){
+  #gate{display:flex;flex-direction:column}
+  #gate .gate-art{min-height:clamp(148px,23vh,214px);padding:clamp(24px,5vw,38px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+  #gate .gate-name{position:static}
+  #gate .gate-name p{display:none}
+  #gate .gate-wordmark{font-size:10px;gap:10px;letter-spacing:.16em}
+  #gate .gate-wordmark svg{width:30px;height:26px}
+  #gate h1{font-size:clamp(28px,7vw,40px)}
+  #gate .gate-city{height:96%;width:55%;left:auto;right:-7%;opacity:.74}
+  #gate .gate-side{align-items:start;padding:clamp(32px,6vh,64px) clamp(22px,6vw,44px) max(28px,env(safe-area-inset-bottom))}
+  #gate h2{font-size:25px}
+  #gate form{margin-top:26px}
+  #gate .gate-intro{font-size:14px;margin-top:6px}
+  #gate:not([data-step=login]) .gate-art{min-height:105px;gap:8px;padding-block:16px}
+  #gate:not([data-step=login]) .gate-side{padding-block:24px max(20px,env(safe-area-inset-bottom))}
+  #gate:not([data-step=login]) .gate-fields{row-gap:12px}
+}
+@media(max-width:880px) and (max-height:730px){
+  #gate .gate-art{min-height:106px;gap:8px;padding-block:16px}
+  #gate .gate-wordmark{font-size:9px}
+  #gate .gate-wordmark svg{width:23px;height:20px}
+  #gate h1{font-size:26px}
+  #gate .gate-side{padding-block:25px}
+  #gate form{margin-top:20px}
+  #gate #gate-submit{margin-top:20px}
+}
+@media(max-width:370px){
+  #gate .gate-side{padding-inline:18px}
+  #gate .gate-half{grid-column:1/-1}
+}
+@media(min-width:881px) and (max-height:780px){
+  #gate .gate-name{top:23%}
+  #gate h1{font-size:clamp(36px,6.6vh,52px)}
+  #gate .gate-name p{font-size:16px;margin-top:10px}
+  #gate .gate-side{padding-block:25px}
+  #gate[data-step=apply] .gate-fields{row-gap:11px}
+}
+@media(prefers-reduced-motion:reduce){#gate input,#gate button{transition:none}}
+
+#maAdmin {
+  --ma-ink:#132747;
+  --ma-muted:#5a6f8c;
+  --ma-line:#dce4ee;
+  --ma-blue:#2159d9;
+  --ma-red:#ac3532;
+  width:min(820px,95vw);
+  max-width:none;
+  max-height:90vh;
+  max-height:90dvh;
+  margin:auto;
+  padding:0;
+  overflow:auto;
+  border:0;
+  border-radius:18px;
+  background:#fff;
+  color:var(--ma-ink);
+  font:15px/1.55 var(--font,system-ui,sans-serif);
+  box-shadow:0 20px 80px #0b214637;
+  overscroll-behavior:contain;
+}
+#maAdmin::backdrop{background:#10254960;backdrop-filter:blur(4px)}
+#maAdmin.ma-compact{width:min(530px,95vw)}
+#maAdmin *{box-sizing:border-box}
+#maAdmin :is(p,h2,ul,li,form){margin:0;padding:0;list-style:none}
+#maAdmin .ma-head,#maAdmin .ma-toolbar,#maAdmin .ma-controls,#maAdmin .ma-row,#maAdmin .ma-name,#maAdmin .ma-actions,#maAdmin .ma-pages,#maAdmin .ma-meta,#maAdmin .ma-filters{display:flex;align-items:center;gap:10px}
+#maAdmin .ma-head{padding:18px 26px;border-bottom:1px solid var(--ma-line);justify-content:space-between}
+#maAdmin h2{font-size:22px;font-weight:670;line-height:1.35;letter-spacing:0;outline:none}
+#maAdmin .ma-content{padding:22px 26px}
+#maAdmin button{flex:none;color:#38516f;border:1px solid var(--ma-line);background:#fff;border-radius:8px;font:550 14px/1.4 var(--font,system-ui,sans-serif);white-space:nowrap;min-height:38px;padding:6px 14px;gap:6px;touch-action:manipulation;cursor:pointer}
+#maAdmin button:enabled:hover{background:#f5f8ff;color:var(--ma-blue);border-color:#adbef3}
+#maAdmin button:disabled{opacity:.5;cursor:default}
+#maAdmin .ma-primary{background:var(--ma-blue);border-color:var(--ma-blue);color:white}
+#maAdmin .ma-primary:enabled:hover{background:#174abf;color:white;border-color:#174abf}
+#maAdmin .ma-link,#maAdmin .ma-close{border-color:transparent;background:transparent;color:var(--ma-blue)}
+#maAdmin .ma-link{padding-inline:6px}
+#maAdmin .ma-close{font-size:27px;font-weight:400;line-height:1;color:var(--ma-muted);width:38px;padding:0}
+#maAdmin .ma-danger{background:var(--ma-red);border-color:var(--ma-red);color:white}
+#maAdmin .ma-danger:enabled:hover{color:white;background:#922a29;border-color:#922a29}
+#maAdmin .ma-danger-text{color:var(--ma-red);border-color:transparent}
+#maAdmin .ma-danger-text:enabled:hover{background:#fff3f0;border-color:#f2d2cf;color:#992d2b}
+#maAdmin .ma-notice{padding:12px 26px;color:#174f9c;background:#eff6ff;font-size:14px;overflow-wrap:anywhere}
+#maAdmin .ma-notice.ma-error{color:#a5292d;background:#fff3ef}
+#maAdmin .ma-notice:empty,#maAdmin .ma-pages:empty{display:none}
+#maAdmin input{appearance:auto;display:block;margin:0;min-width:0;width:100%;border:1px solid #cfdbe9;border-radius:8px;background:white;color:var(--ma-ink);padding:8px 11px;line-height:1.45;min-height:41px;font-size:15px}
+#maAdmin input::placeholder{color:#73859d}
+#maAdmin :is(button,input):focus-visible{outline:3px solid #98b8ff;outline-offset:2px}
+#maAdmin .ma-search{flex:1}
+#maAdmin .ma-filters{margin-top:18px;flex-wrap:wrap;gap:4px}
+#maAdmin .ma-filters button{padding:7px 12px;min-height:36px;background:#fff;border-color:transparent;color:#526782}
+#maAdmin .ma-filters button[aria-pressed=true]{background:#eaf2ff;color:var(--ma-blue);font-weight:650}
+#maAdmin .ma-filters span{font-size:13px;font-variant-numeric:tabular-nums}
+#maAdmin .ma-rows{margin-top:15px;border-top:1px solid var(--ma-line)}
+#maAdmin .ma-row{padding:17px 2px;justify-content:space-between;gap:12px}
+#maAdmin .ma-row+.ma-row{border-top:1px solid #e8ecf2}
+#maAdmin .ma-identity{min-width:0;overflow-wrap:anywhere;word-break:normal}
+#maAdmin .ma-name{gap:8px;flex-wrap:wrap}
+#maAdmin .ma-name strong{font-size:17px;font-weight:650;white-space:pre-line}
+#maAdmin .ma-badge{font-size:12px;line-height:1.6;padding:2px 8px;border-radius:5px;background:#f0f3f7;color:#4f647e}
+#maAdmin .ma-pending{background:#fff3da;color:#86550a}
+#maAdmin .ma-active{background:#e6f6ef;color:#0e7050}
+#maAdmin .ma-email{display:block;margin-top:4px;font-size:15px;color:#1f467d}
+#maAdmin .ma-org{margin-top:2px;font-size:14px}
+#maAdmin .ma-meta{margin-top:5px;font-size:13px;color:var(--ma-muted);flex-wrap:wrap;gap:3px 14px}
+#maAdmin .ma-meta .ma-failed{color:var(--ma-red)}
+#maAdmin .ma-actions{flex:none;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#maAdmin .ma-empty{padding:50px 0 38px;text-align:center;color:var(--ma-muted)}
+#maAdmin .ma-pages{justify-content:center;margin-top:12px;color:var(--ma-muted);font-size:14px;gap:16px}
+#maAdmin .ma-compact .ma-identity,#maAdmin.ma-compact .ma-identity{margin-bottom:18px}
+#maAdmin .ma-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}
+#maAdmin label{display:block;font-size:14px;font-weight:560;min-width:0}
+#maAdmin label input{margin-top:6px;font-weight:400}
+#maAdmin .ma-wide,#maAdmin .ma-controls{grid-column:1/-1}
+#maAdmin .ma-help{background:#f3f6fc;border-radius:9px;color:#375578;font-size:14px;line-height:1.7;padding:12px 14px}
+#maAdmin .ma-hint{font-size:13px;color:var(--ma-muted)}
+#maAdmin .ma-controls{margin-top:20px;justify-content:flex-end}
+#maAdmin form .ma-controls{margin-top:2px}
+#maAdmin .ma-controls button{min-height:41px;padding-inline:20px}
+#maAdmin[aria-busy=true] .ma-content{opacity:.66}
+@media(max-width:680px){
+  #maAdmin{border-radius:14px}
+  #maAdmin .ma-head{padding:12px 16px}
+  #maAdmin h2{font-size:20px}
+  #maAdmin .ma-content{padding:16px}
+  #maAdmin .ma-notice{padding:10px 16px}
+  #maAdmin input{font-size:16px}
+  #maAdmin .ma-toolbar{flex-wrap:wrap;gap:8px;justify-content:flex-end}
+  #maAdmin .ma-search{flex-basis:100%}
+  #maAdmin .ma-filters{margin-top:10px;gap:4px}
+  #maAdmin .ma-filters button{font-size:13px;padding:6px 8px;gap:4px}
+  #maAdmin .ma-rows{margin-top:10px}
+  #maAdmin .ma-row{align-items:stretch;flex-direction:column;gap:10px}
+  #maAdmin .ma-actions{gap:6px}
+  #maAdmin .ma-actions button{min-height:40px;padding-inline:12px}
+}
+@media(max-width:475px){
+  #maAdmin .ma-form{grid-template-columns:1fr;gap:12px}
+  #maAdmin .ma-controls button{padding-inline:14px;min-height:44px}
+  #maAdmin .ma-help{padding:10px 12px}
+}
+
+:root{--font:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif}
+body{margin:0;font:16px/1.6 var(--font);background:white;color:#152843}
+button,input{font:inherit}
+button{touch-action:manipulation}
+#gate #gate-form-title:focus,#gate #gate-message:focus{outline:none}
+#gate #gate-intro{overflow-wrap:anywhere}
+#gate #gate-cancel{margin:10px auto 0;color:#4a6384;font-size:14px;min-height:40px}
+#gate #gate-cancel:hover:not(:disabled){background:#eff4fb;color:#174fba}
+#gate #gate-panel{margin-top:25px;gap:12px}
+#gate #gate-panel button,#gate #gate-panel a{display:flex;width:100%;justify-content:center;align-items:center;min-height:49px;border:1px solid #c2d3ed;border-radius:9px;font-size:16px;font-weight:550;line-height:1.45;text-decoration:none;text-align:center;color:#2059bb;padding:9px 14px}
+#gate #gate-panel .primary{color:white;background:#2059bb;border-color:#2059bb}
+#gate #gate-panel .quiet{color:#4a6384;border-color:transparent;font-size:14px}
+#gate #gate-panel :is(a,button):not(:disabled):hover{background:#eff4fb;color:#174fba}
+#gate #gate-panel .primary:not(:disabled):hover{background:#154ca8;color:white}
+#gate #gate-panel a:focus-visible{outline:3px solid #347ae0;outline-offset:3px}
+#gate #gate-help,#gate #gate-privacy{font-size:14px}
+#gate .gate-name p{letter-spacing:.12em}
+#gate .gate-actions:not(:has(button:not([hidden]))){margin-top:0}
+#maAdmin :is(input,button){font-family:var(--font)}
+</style>
+</head>
+<body>
+<noscript>请启用 JavaScript，再从并购案例库进入账号中心。</noscript>
+<main><section id="gate" hidden aria-labelledby="gate-title">
+  <section class="gate-art">
+    <div class="gate-wordmark" aria-hidden="true">
+      <svg width="43" height="37" viewBox="0 0 40 34" fill="none">
+        <path d="M0 30 12 4h7L7 30Z" fill="#fff"/>
+        <path d="m11.2 30 12-26H30L18 30Z" fill="#82baff"/>
+        <path d="m27.2 19.8 4.2-9 8.6 19.2h-8.1Z" fill="#fff"/>
+      </svg>
+      <span>M&amp;A CASE LIBRARY</span>
+    </div>
+    <div class="gate-name">
+      <h1 id="gate-title">并购案例库 <small>公开版</small></h1>
+      <p>账号中心</p>
+    </div>
+    <svg class="gate-city" viewBox="0 0 800 552" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ga-lit" x1="0" x2=".7" y1="0" y2=".95">
+          <stop stop-color="#437cc0"/><stop offset=".57" stop-color="#1e4a85"/><stop offset="1" stop-color="#0f305c"/>
+        </linearGradient>
+        <linearGradient id="ga-dark" x1="0" y1="0" x2="1" y2=".7">
+          <stop stop-color="#0f325f"/><stop offset="1" stop-color="#071c3a"/>
+        </linearGradient>
+        <linearGradient id="ga-light" x1="0" x2="1" y1="0" y2=".42">
+          <stop stop-color="#cee7ff" stop-opacity=".28"/><stop offset="1" stop-color="#6aafff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="ga-fog" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#0a1d37" stop-opacity="0"/><stop offset="1" stop-color="#071932" stop-opacity=".74"/>
+        </linearGradient>
+        <pattern id="ga-grid" patternUnits="userSpaceOnUse" width="42" height="25">
+          <path d="M.6 0V25M14 0V25M28 0V25M0 1H42" stroke="#b7deff" stroke-opacity=".36" stroke-width="1.15"/>
+          <path d="M0 4H42" stroke="#011a3c" stroke-opacity=".45" stroke-width="4"/>
+        </pattern>
+        <pattern id="ga-fin" patternUnits="userSpaceOnUse" width="16" height="25">
+          <path d="M.5 0V25M3 0V25" stroke="#acd9ff" stroke-opacity=".49"/>
+          <path d="M4 0V25" stroke="#051c3f" stroke-opacity=".48" stroke-width="3"/>
+          <path d="M4 .5H16" stroke="#acd9ff" stroke-opacity=".24"/>
+        </pattern>
+      </defs>
+      <g fill="none" stroke="#86b5f4" stroke-width="1" stroke-opacity=".22">
+        <path d="M-10 240 789 -45M-80 74 846 501M50 552 833 212M130 36 50 552M539 -12 598 552M772 124 803 138"/>
+        <path d="M272 552V82M0 132H800M0 276H800M598 -12V552" stroke-dasharray="2 7"/>
+      </g>
+      <g opacity=".43">
+        <path d="M164 552V321L298 249 451 299V552Z" fill="#2d609d"/>
+        <path d="M298 249 451 299V552H298Z" fill="#082750"/>
+        <path d="M171 317 298 249 440 295M298 249V552" stroke="#96c7ff" fill="none"/>
+        <rect width="134" height="320" transform="matrix(-1 .535 0 1 298 249)" fill="url(#ga-grid)"/>
+      </g>
+      <g transform="matrix(-1 .46 -.18 1 143 111)">
+        <rect width="220" height="480" fill="url(#ga-lit)"/>
+        <rect width="220" height="480" fill="url(#ga-fin)"/>
+      </g>
+      <g transform="matrix(1 .42 -.18 1 143 111)">
+        <rect width="166" height="480" fill="url(#ga-dark)"/>
+        <rect width="166" height="480" fill="url(#ga-grid)" opacity=".56"/>
+        <path d="M0 480V0H166V480" stroke="#92bcfa" stroke-width="1.3" fill="none"/>
+      </g>
+      <g transform="matrix(-1 .41 .12 1 554 21)">
+        <rect width="239" height="582" fill="url(#ga-lit)"/>
+        <path d="M0 0H239V150L0 432Z" fill="url(#ga-light)"/>
+        <rect width="239" height="582" fill="url(#ga-grid)"/>
+        <path d="M0 0H239V582M0 8H231V582" fill="none" stroke="#b1d8ff" stroke-width="1.6"/>
+        <path d="M6 0V582M113 0V582M121 0V582" stroke="#b1d8ff" stroke-opacity=".6"/>
+      </g>
+      <g transform="matrix(1 .46 .12 1 554 21)">
+        <rect width="280" height="582" fill="url(#ga-dark)"/>
+        <rect width="280" height="582" fill="url(#ga-fin)" opacity=".72"/>
+        <path d="M0 582V0H280M6 582V8H280" stroke="#9bd4ff" stroke-width="1.3" fill="none"/>
+      </g>
+      <g transform="matrix(-1 .44 .17 1 747 310)">
+        <rect width="308" height="290" fill="url(#ga-dark)"/>
+        <rect width="308" height="290" fill="url(#ga-fin)"/>
+        <path d="M0 0H308V290" stroke="#9bd4ff" stroke-width="1.3" fill="none"/>
+      </g>
+      <g transform="matrix(1 .47 .17 1 747 310)">
+        <rect width="130" height="290" fill="#071a34"/>
+        <rect width="130" height="290" fill="url(#ga-grid)"/>
+      </g>
+      <rect y="255" width="800" height="300" fill="url(#ga-fog)"/>
+    </svg>
+  </section>
+  <section class="gate-side" aria-labelledby="gate-form-title">
+    <div class="gate-box">
+      <h2 id="gate-form-title" tabindex="-1">登录案例库</h2>
+      <p class="gate-intro" id="gate-intro"></p>
+      <p id="gate-message" role="status" aria-live="polite" tabindex="-1" hidden></p>
+      <div id="gate-forms" hidden>
+      <form id="gate-form" novalidate action="about:blank" method="post" aria-describedby="gate-intro">
+        <div class="gate-fields"></div>
+        <p id="gate-help" hidden>密码至少 6 位，须包含英文字母和数字，最多 72 字节。</p>
+        <p id="gate-error" role="alert" tabindex="-1" hidden></p>
+        <button id="gate-submit" type="submit">登录</button>
+      </form>
+      <p id="gate-privacy" hidden>所填资料仅用于账号审核、登录与通知。请使用本人工作邮箱，管理员无法查看你的密码。</p>
+      <div class="gate-actions">
+        <button type="button" id="gate-apply" data-step="apply">申请账号</button>
+        <button type="button" id="gate-back" data-step="login" hidden>返回登录</button>
+        <button type="button" id="gate-setup" data-step="setup">超级管理员首次设置</button>
+      </div>
+      <button type="button" id="gate-cancel">取消并返回案例库</button>
+      </div>
+      <div id="gate-panel" class="gate-actions" hidden></div>
+    </div>
+  </section>
+</section>
+</main>
+<script>(() => {
+  'use strict';
+
+  const root = document.getElementById('gate');
+  const $ = selector => root.querySelector(selector);
+  const form = $('#gate-form');
+  const fields = $('.gate-fields');
+  const heading = $('#gate-form-title');
+  const error = $('#gate-error');
+  const message = $('#gate-message');
+  const submit = $('#gate-submit');
+  const steps = {
+    login: {
+      fields: ['email', 'password'],
+      title: '登录案例库',
+      intro: '请使用已开通的工作邮箱和密码登录。',
+      submit: '登录',
+      wait: '正在登录…'
+    },
+    apply: {
+      fields: ['name', 'company', 'position', 'email', 'password', 'confirm'],
+      title: '申请账号',
+      intro: '超级管理员批准后，工作邮箱即为登录名。',
+      submit: '提交申请',
+      wait: '正在提交申请…'
+    },
+    setup: {
+      fields: ['email', 'code', 'password', 'confirm'],
+      title: '超级管理员首次设置',
+      intro: '仅供指定的超级管理员使用。请填写预留邮箱和一次性设置码。',
+      submit: '设置管理员密码',
+      wait: '正在设置密码…'
+    },
+    change: {
+      fields: ['current', 'password', 'confirm'],
+      title: '修改密码',
+      intro: '保存后，所有设备都需要重新登录。',
+      submit: '保存并重新登录',
+      wait: '正在修改密码…'
+    }
+  };
+  const specs = {
+    name: ['姓名', '请输入姓名', 'text', 'name', 80],
+    company: ['公司', '请输入公司名称', 'text', 'organization', 80],
+    position: ['职位', '请输入职位', 'text', 'organization-title', 80],
+    email: ['工作邮箱', '请输入工作邮箱', 'email', 'username', 254],
+    code: ['一次性设置码', '请输入一次性设置码', 'password', 'one-time-code', 256],
+    current: ['当前密码', '请输入当前密码', 'password', 'current-password'],
+    password: ['密码', '请输入密码', 'password', 'current-password'],
+    confirm: ['确认密码', '请再次输入密码', 'password', 'new-password']
+  };
+
+  let step = 'login';
+  let busy = false;
+  let revision = 0;
+  const input = name => form.elements.namedItem(name);
+
+  function field(name) {
+    const [rawCaption, placeholder, type, autocomplete, max] = specs[name];
+    const caption = step === 'change' && name === 'password' ? '新密码' :
+      step === 'change' && name === 'confirm' ? '确认新密码' : rawCaption;
+    const isNew = name === 'password' && step !== 'login';
+    const box = document.createElement('div');
+    box.className = 'gate-field';
+    if (name === 'company' || name === 'position') box.classList.add('gate-half');
+    const control = document.createElement('input');
+    const label = document.createElement('label');
+    control.id = 'gate-' + name;
+    label.htmlFor = control.id;
+    label.textContent = caption;
+    box.append(label);
+    control.name = name;
+    control.type = type;
+    control.placeholder = isNew ? (step === 'change' ? '请输入新密码' : '请设置登录密码') : placeholder;
+    control.required = true;
+    control.autocomplete = isNew ? 'new-password' : autocomplete;
+    control.spellcheck = false;
+    control.autocapitalize = 'none';
+    control.setAttribute('autocorrect', 'off');
+    if (max) control.maxLength = max;
+    if (isNew || name === 'confirm') {
+      control.minLength = 6;
+      control.setAttribute('aria-describedby', 'gate-help');
+    }
+    if (type === 'password' && name !== 'code') {
+      const row = document.createElement('div');
+      row.className = 'gate-secret';
+      const reveal = document.createElement('button');
+      reveal.className = 'gate-reveal';
+      reveal.type = 'button';
+      reveal.setAttribute('aria-controls', control.id);
+      function setVisible(visible) {
+        control.type = visible ? 'text' : 'password';
+        reveal.textContent = visible ? '隐藏' : '显示';
+        reveal.setAttribute('aria-label', reveal.textContent + caption);
+      }
+      setVisible(false);
+      reveal.addEventListener('click', () => setVisible(control.type === 'password'));
+      row.append(control, reveal);
+      box.append(row);
+    } else {
+      box.append(control);
+    }
+    return box;
+  }
+
+  function announce(text = '', success = false) {
+    message.hidden = !text;
+    message.dataset.success = String(success);
+    message.textContent = text;
+  }
+  function clearError() {
+    error.hidden = true;
+    error.textContent = '';
+    for (const el of fields.querySelectorAll('[aria-invalid]')) {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-errormessage');
+    }
+  }
+  function fail(text, name) {
+    clearError();
+    error.hidden = false;
+    error.textContent = text;
+    const el = name && input(name);
+    if (el) {
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-errormessage', error.id);
+      el.focus();
+    } else {
+      error.focus();
+    }
+  }
+
+  function setBusy(on) {
+    busy = on;
+    root.setAttribute('aria-busy', String(on));
+    root.querySelectorAll('input,button').forEach(control => { control.disabled = on; });
+    submit.textContent = on ? steps[step].wait : steps[step].submit;
+  }
+  function reset() {
+    ++revision;
+    for (const el of fields.querySelectorAll('input')) el.value = '';
+    fields.replaceChildren();
+    setBusy(false);
+    clearError();
+    announce();
+  }
+  function render(next, email = '', text = '', success = false, focus = true) {
+    reset();
+    step = next;
+    const config = steps[step];
+    root.dataset.step = step;
+    heading.textContent = config.title;
+    $('#gate-intro').textContent = config.intro;
+    $('#gate-help').hidden = step === 'login';
+    $('#gate-privacy').hidden = step !== 'apply';
+    $('#gate-apply').hidden = $('#gate-setup').hidden = step !== 'login';
+    $('#gate-back').hidden = step === 'login' || step === 'change';
+    $('#gate-panel').hidden = true;
+    $('#gate-panel').replaceChildren();
+    $('#gate-forms').hidden = false;
+    submit.textContent = config.submit;
+    fields.append(...config.fields.map(field));
+    if (input('email')) input('email').value = email;
+    announce(text, success);
+    root.hidden = false;
+    if (focus) {
+      (text ? message : heading).focus({preventScroll:true});
+      root.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+
+  window.showGate = (next = 'login', text = '') => {
+    render(next, '', text, false, true);
+  };
+  window.hideGate = () => {
+    root.hidden = true;
+    $('#gate-forms').hidden = true;
+    reset();
+  };
+
+  for (const link of root.querySelectorAll('button[data-step]')) {
+    link.addEventListener('click', () => {
+      if (busy || step === 'change' || root.hidden || $('#gate-forms').hidden) return;
+      const next = link.dataset.step;
+      const email = step === 'setup' || next === 'setup' ? '' : input('email').value.trim();
+      render(next, email);
+    });
+  }
+  fields.addEventListener('input', () => {
+    if (!busy && !error.hidden) clearError();
+  });
+  fields.addEventListener('focusout', event => {
+    if (busy || event.target.name !== 'confirm' || !event.target.value || !input('password')) return;
+    if (event.target.value !== input('password').value) {
+      event.target.setAttribute('aria-invalid', 'true');
+      event.target.setAttribute('aria-errormessage', error.id);
+      error.hidden = false;
+      error.textContent = '两次输入的密码不一致，请重新确认。';
+    }
+  });
+
+  function values() {
+    const body = {};
+    for (const name of steps[step].fields) {
+      const el = input(name);
+      const [caption,,,,max] = specs[name];
+      const raw = el.value;
+      const value = ['password','current','confirm'].includes(name) ? raw : raw.trim();
+      if (!value) return fail('请输入' + caption + '。', name);
+      if (max && value.length > max) return fail(caption + '最多可填 ' + max + ' 个字符。', name);
+      if (name === 'email') {
+        if (el.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          return fail('请填写完整的工作邮箱地址。', name);
+        }
+      }
+      if (name === 'password') {
+        if (step !== 'login' && (Array.from(value).length < 6 || !/[A-Za-z]/.test(value) || !/[0-9]/.test(value))) {
+          return fail('密码至少 6 位，需同时包含英文字母和数字。', name);
+        }
+        if (new TextEncoder().encode(value).length > 72) {
+          return fail('密码超过 72 字节，请缩短后重试。', name);
+        }
+      }
+      if (name === 'confirm' && value !== body.password) {
+        return fail('两次输入的密码不一致，请重新确认。', name);
+      }
+      body[name] = name === 'email' ? value.toLowerCase() : value;
+    }
+    return body;
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy || root.hidden || $('#gate-forms').hidden) return;
+    clearError();
+    announce();
+    const body = values();
+    if (!body) return;
+    const current = revision;
+    setBusy(true);
+    try {
+      const result = await window.maApi(step, body);
+      if (current !== revision) return;
+      if (step === 'login') {
+        await window.onMaLogin(result);
+      } else if (step === 'change') {
+        window.onMaPasswordChanged();
+      } else {
+        const notice = step === 'setup'
+          ? '管理员密码已设置，请使用工作邮箱和新密码登录。'
+          : '申请已提交，请等待超级管理员审核。审核通过后可使用工作邮箱登录。';
+        render('login', body.email, notice, true);
+      }
+    } catch (ex) {
+      if (current !== revision) return;
+      setBusy(false);
+      if (step === 'login') input('password').value = '';
+      fail(ex instanceof Error && /[\u3400-\u9fff]/.test(ex.message)
+        ? ex.message : '暂时无法连接账号服务，请稍后重试。');
+    } finally {
+      if (current === revision) setBusy(false);
+    }
+  });
+})();
+
+(() => {
+  'use strict';
+
+  const states = {pending:'待审批', active:'已激活', disabled:'已停用', rejected:'已拒绝'};
+  const mail = {queued:'邮件待发送', sending:'邮件发送中', sent:'邮件已发送', failed:'邮件发送失败'};
+  const decisions = {
+    approve:['批准申请', '确认后账号立即激活，系统会向该工作邮箱发送通过通知。邮件可能稍后送达。', '确认批准'],
+    reject:['拒绝申请', '本次申请将被拒绝，申请人可以重新提交。', '确认拒绝'],
+    disable:['停用账号', '停用后，该账号将无法继续访问案例库。', '确认停用'],
+    enable:['启用账号', '启用后，该账号可使用原有密码登录。', '确认启用'],
+    retry:['重新发送邮件', '系统将再次尝试向该工作邮箱发送通过通知。', '重新发送']
+  };
+  const messages = {
+    approve:'申请已通过，账号已激活。请在「已激活」中查看发信状态。',
+    reject:'已拒绝本次申请。', disable:'账号已停用。', enable:'账号已启用。',
+    retry:'已提交重发请求。请稍后刷新查看发信状态。',
+    create:'账号已创建并激活。通知邮件不含密码，请另行告知使用者。',
+    reset:'密码已重置，请将新密码私下告知使用者。'
+  };
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = String(text);
+    return el;
+  };
+  const button = (text, fn, cls = '') => {
+    const el = make('button', cls, text);
+    el.type = fn ? 'button' : 'submit';
+    if (fn) el.addEventListener('click', fn);
+    return el;
+  };
+  const chinaTime = new Intl.DateTimeFormat('zh-CN', {
+    timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', hour12:false
+  });
+  function format(value) {
+    const d = new Date(value);
+    return value && Number.isFinite(d.valueOf()) ? chinaTime.format(d) : '';
+  }
+
+  let panel;
+  window.closeMaAdmin = function closeMaAdmin() {
+    if (!panel) return;
+    const dlg = panel;
+    panel = null;
+    if (dlg.open) dlg.close();
+    dlg.replaceChildren();
+    dlg.remove();
+  };
+
+  window.openMaAdmin = async function openMaAdmin() {
+    if (panel?.open) return;
+    const dlg = make('dialog');
+    panel = dlg;
+    dlg.id = 'maAdmin';
+    dlg.setAttribute('aria-labelledby','maAdminTitle');
+    const title = make('h2', '', '账号管理');
+    title.id = 'maAdminTitle';
+    title.tabIndex = -1;
+    const head = make('div', 'ma-head');
+    const close = button('×', window.closeMaAdmin, 'ma-close');
+    close.setAttribute('aria-label','关闭账号管理');
+    head.append(title, close);
+    const content = make('div', 'ma-content');
+    const notice = make('p','ma-notice');
+    notice.setAttribute('role','status');
+    dlg.append(head, notice, content);
+    document.body.append(dlg);
+
+    let users = [], scope = 'pending', query = '', busy = false, page = 0;
+    const current = () => panel === dlg && dlg.open;
+    dlg.addEventListener('keydown', e => e.stopPropagation());
+    dlg.addEventListener('click', e => e.stopPropagation());
+    dlg.addEventListener('cancel', e => {
+      e.preventDefault();
+      if (!busy) window.closeMaAdmin();
+    });
+    dlg.addEventListener('close', () => { if (panel === dlg) window.closeMaAdmin(); });
+    dlg.showModal();
+    title.focus();
+
+    function status(message = '', error = false) {
+      notice.classList.toggle('ma-error', error);
+      notice.textContent = message;
+      dlg.scrollTop = 0;
+    }
+    function view(name, compact = false) {
+      title.textContent = name;
+      dlg.classList.toggle('ma-compact', compact);
+      content.replaceChildren();
+      status();
+      title.focus({preventScroll:true});
+    }
+    function lock(value) {
+      busy = value;
+      dlg.setAttribute('aria-busy', String(value));
+      close.disabled = value;
+      content.inert = value;
+    }
+    const count = key => users.filter(u => u.status === key).length;
+    async function refresh(message = '', first = false) {
+      if (!current() || busy) return;
+      lock(true);
+      status(message ? message + ' 正在更新列表…' : '正在读取账号…');
+      try {
+        const result = await window.maApi('list', {});
+        if (!current()) return;
+        if (!Array.isArray(result?.users)) throw Error('账号列表格式有误。');
+        users = result.users;
+        const waiting = count('pending');
+        if (first && !waiting && users.length) scope = count('active') ? 'active' : 'all';
+        window.onMaCount?.(waiting);
+        list(message);
+      } catch (err) {
+        if (!current()) return;
+        view('账号管理');
+        status([message, err?.message || '无法读取账号列表，请重试。'].filter(Boolean).join(' '), true);
+        content.append(button('重新加载', () => refresh(message, first), 'ma-primary'));
+      } finally { if (current()) lock(false); }
+    }
+    async function submit(action, data) {
+      if (!current() || busy) return;
+      lock(true);
+      status('正在提交…');
+      try {
+        await window.maApi(action, data);
+      } catch (err) {
+        if (current()) {
+          lock(false);
+          status(err?.message || '操作未完成，请刷新列表后重试。', true);
+        }
+        return;
+      }
+      if (!current()) return;
+      content.replaceChildren();
+      lock(false);
+      if (action === 'create' || action === 'enable') {
+        scope = 'active'; query = ''; page = 0;
+      }
+      await refresh(messages[action]);
+    }
+
+    function identity(u) {
+      const box = make('div','ma-identity');
+      const name = make('div','ma-name');
+      name.append(make('strong','',u.name), make('span','ma-badge ma-'+u.status,states[u.status] || ''));
+      const org = [u.company, u.position].filter(Boolean).join(' · ');
+      box.append(name, make('bdi','ma-email',u.email));
+      if (org) box.append(make('div','ma-org',org));
+      return box;
+    }
+    function item(u) {
+      const row = make('li','ma-row');
+      const person = identity(u);
+      const details = make('div','ma-meta');
+      const label = u.source === 'manual' ? '手动创建' : '自主申请';
+      details.append(make('span','', [label, format(u.created_at)].filter(Boolean).join(' · ')));
+      if (u.status === 'active' && mail[u.mail_status]) {
+        details.append(make('span', u.mail_status === 'failed' ? 'ma-failed' : '', mail[u.mail_status]));
+      }
+      person.append(details);
+      const actions = make('div','ma-actions');
+      const ask = (action, label, cls) => button(label, () => decision(action,u), cls);
+      if (u.status === 'pending') {
+        actions.append(ask('reject','拒绝','ma-danger-text'), ask('approve','批准','ma-primary'));
+      } else if (u.status === 'active' || u.status === 'disabled') {
+        const active = u.status === 'active';
+        if (active && u.mail_status === 'failed') actions.append(ask('retry','重发邮件','ma-link'));
+        actions.append(button('重置密码', () => accountForm(u), 'ma-link'),
+          active ? ask('disable','停用','ma-danger-text') : ask('enable','启用','ma-primary'));
+      } else if (u.status === 'rejected') actions.append(make('span','ma-hint','可重新申请'));
+      row.append(person, actions);
+      return row;
+    }
+    function list(message = '') {
+      view('账号管理');
+      const toolbar = make('div','ma-toolbar');
+      const search = make('input','ma-search');
+      search.type = 'search';
+      search.placeholder = '搜索姓名、公司、职位或邮箱';
+      search.setAttribute('aria-label',search.placeholder);
+      search.autocomplete = 'off';
+      search.value = query;
+      toolbar.append(search, button('刷新', () => refresh()), button('新建账号', () => accountForm(),'ma-primary'));
+      const filters = make('div','ma-filters');
+      filters.setAttribute('role','group');
+      filters.setAttribute('aria-label','账号状态');
+      const rows = make('ul','ma-rows');
+      const pages = make('div','ma-pages');
+      const size = 10;
+      function render() {
+        const q = query.toLowerCase().trim();
+        const matched = users.filter(u => !q || [u.name,u.email,u.company,u.position]
+          .some(v => String(v || '').toLowerCase().includes(q)));
+        for (const el of filters.children) {
+          const key = el.dataset.scope;
+          el.setAttribute('aria-pressed', String(key === scope));
+          const n = key === 'all' ? matched.length : matched.filter(u => u.status === key).length;
+          el.lastChild.textContent = String(n);
+        }
+        const filtered = matched.filter(u => scope === 'all' || u.status === scope);
+        const total = Math.ceil(filtered.length / size);
+        page = Math.max(0, Math.min(page,total-1));
+        rows.replaceChildren(...filtered.slice(page*size, (page+1)*size).map(item));
+        pages.replaceChildren();
+        if (!filtered.length) {
+          const none = q ? '当前分类下没有匹配的账号' : scope === 'pending' ? '暂无待审批申请' : '该分类下暂无账号';
+          rows.append(make('li','ma-empty',none));
+        }
+        if (total > 1) {
+          const move = n => { page += n; render(); dlg.scrollTop = 0; };
+          const prev = button('上一页', () => move(-1));
+          const next = button('下一页', () => move(1));
+          prev.disabled = page === 0;
+          next.disabled = page === total - 1;
+          pages.append(prev, make('span','',(page+1)+' / '+total), next);
+        }
+      }
+      for (const [key, label] of Object.entries({...states, all:'全部'})) {
+        const tab = button(label, () => { scope = key; page = 0; status(); render(); });
+        tab.dataset.scope = key;
+        tab.append(make('span'));
+        filters.append(tab);
+      }
+      search.addEventListener('input', () => {query = search.value; page = 0; render();});
+      content.append(toolbar, filters, rows, pages);
+      render();
+      status(message);
+    }
+    function controls(label, run, danger = false) {
+      const group = make('div','ma-controls');
+      group.append(button('取消', () => list()), button(label, run, danger ? 'ma-danger' : 'ma-primary'));
+      return group;
+    }
+    function decision(action, user) {
+      const [name, desc, label] = decisions[action];
+      view(name, true);
+      content.append(identity(user), make('p','ma-help',desc),
+        controls(label, () => submit(action,{id:user.id}), ['reject','disable'].includes(action)));
+    }
+    function accountForm(user) {
+      view(user ? '重置密码' : '新建账号', true);
+      if (user) content.append(identity(user));
+      const form = make('form','ma-form');
+      form.method = 'post';
+      form.autocomplete = 'off';
+      function field(name,label,type='text',required=true) {
+        const box = make('label', name==='email' ? 'ma-wide' : '');
+        const input = make('input');
+        input.name = name;
+        input.type = type;
+        input.required = required;
+        input.autocomplete = type === 'password' ? 'new-password' : 'off';
+        if (type !== 'password') input.maxLength = type === 'email' ? 254 : 80;
+        box.append(make('span','', label + (required ? '' : '（选填）')),input);
+        form.append(box);
+        return input;
+      }
+      if (!user) {
+        const name = field('name','姓名');
+        name.parentElement.className = 'ma-wide';
+        field('email','工作邮箱（登录名）','email');
+        field('company','公司','text',false);
+        field('position','职位','text',false);
+      }
+      const pwd = field('password', user ? '新密码' : '密码', 'password');
+      const again = field('confirm','确认密码','password');
+      form.append(make('p','ma-wide ma-hint','至少 6 位，包含英文字母和数字，最多 72 字节。'));
+      if (!user) form.append(make('p','ma-wide ma-help','创建后账号立即激活。通知邮件不含密码，请私下告知使用者。'));
+      form.append(controls(user ? '确认重置' : '创建并激活', null));
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (busy || !current()) return;
+        const data = Object.fromEntries(new FormData(form));
+        const warn = (el,msg) => {status(msg,true);el.focus();};
+        if (!user) {
+          for (const key of ['name','company','position','email']) data[key] = data[key].trim();
+          if (!data.name) return warn(form.elements.namedItem('name'),'请填写姓名。');
+          data.email = data.email.toLowerCase();
+        } else data.id = user.id;
+        if (Array.from(data.password).length < 6 || !/[A-Za-z]/.test(data.password) || !/[0-9]/.test(data.password))
+          return warn(pwd, '密码至少 6 位，须包含英文字母和数字。');
+        if (new TextEncoder().encode(data.password).length > 72) return warn(pwd, '密码不能超过 72 字节。');
+        if (data.password !== data.confirm) return warn(again,'两次输入的密码不一致。');
+        submit(user ? 'reset' : 'create', data);
+      });
+      content.append(form);
+      form.querySelector('input').focus({preventScroll:true});
+    }
+    await refresh('', true);
+  };
+})();
+
+(() => {
+  'use strict';
+  const destinations = Object.freeze({"new":"https://openmacases.github.io/"});
+  const endpoint = 'https://qoknunszzucxoqrwmbuw.supabase.co/functions/v1/ma-portal/account/';
+  const validHex = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+  const flowKey = 'ma:portal:request:v1';
+  const ttl = 30 * 60 * 1000;
+  const forms = new Set(['login','apply','setup']);
+  const admin = new Set(['list','create','reset','approve','reject','enable','disable','retry']);
+  const root = document.getElementById('gate');
+  const $ = id => document.getElementById('gate-' + id);
+  const panel = $('panel');
+  let flow = null, ended = false, session = '', me = null, deadline = 0, busy = false;
+  const validFlow = data => data && Object.hasOwn(destinations, data.site)
+    && typeof data.site === 'string'
+    && ['login','apply','setup','manage','change'].includes(data.action)
+    && validHex(data.state) && validHex(data.challenge)
+    && Number.isSafeInteger(data.created) && data.created <= Date.now() && Date.now() - data.created < ttl;
+
+  function recover() {
+    const fragment = location.hash.slice(1);
+    const marker = history.state?.maRequest;
+    const suspiciousQuery = !!location.search;
+    history.replaceState(null, '', location.pathname);
+    if (location.origin !== 'https://openmacases.github.io' || location.pathname !== '/account.html' || window.top !== window.self || !window.isSecureContext || suspiciousQuery) return null;
+    let request, id;
+    try {
+      if (fragment) {
+        sessionStorage.removeItem(flowKey);
+        const items = new URLSearchParams(fragment);
+        if ([...items].length !== 4 || !['site','action','state','challenge'].every(k=>items.has(k))) return null;
+        request = {...Object.fromEntries(items), created: Date.now()};
+        const pending = JSON.parse(sessionStorage.getItem('openmacases:reader:v3:new:flow'));
+        if (!pending || !validHex(pending.state) || pending.state !== request.state || !validHex(pending.verifier)) return null;
+        id = crypto.randomUUID();
+      } else {
+        // Restore only this history entry after a reload. A direct visit has no marker.
+        if (!marker) return null;
+        const saved = JSON.parse(sessionStorage.getItem(flowKey));
+        if (saved?.id !== marker) return null;
+        ({id,request} = saved);
+      }
+      if (!validFlow(request)) return null;
+      sessionStorage.setItem(flowKey, JSON.stringify({id,request}));
+      history.replaceState({maRequest:id}, '', location.pathname);
+      return Object.freeze(request);
+    } catch {
+      return null;
+    }
+  }
+  function clearRequest() {
+    clearTimeout(deadline);
+    try { sessionStorage.removeItem(flowKey); } catch {}
+    try { history.replaceState(null, '', location.pathname); } catch {}
+  }
+  function saveSession(token) {
+    // Account privileges live only in this document, never in the reader's storage.
+    session = token;
+    if (!token) me = null;
+  }
+  function view(title, description, message = '') {
+    window.closeMaAdmin();
+    window.hideGate();
+    root.dataset.step = 'account';
+    $('form-title').textContent = title;
+    $('intro').textContent = description;
+    $('message').textContent = message;
+    $('message').hidden = !message;
+    $('message').dataset.success = 'false';
+    panel.replaceChildren();
+    panel.hidden = false;
+    root.hidden = false;
+    $('form-title').focus({preventScroll:true});
+  }
+  function unavailable() {
+    ended = true;
+    clearRequest();
+    view('请从案例库进入','请打开并购案例库，选择登录或申请账号。请在同一标签页操作，并允许浏览器使用会话存储。');
+    const link = document.createElement('a');
+    link.className = 'primary';
+    link.textContent = '打开并购案例库';
+    link.href = destinations.new || destinations.legacy;
+    link.rel = 'noreferrer noopener';
+    link.target = '_top';
+    panel.append(link);
+  }
+  function login(message = '') {
+    window.closeMaAdmin();
+    saveSession('');
+    window.showGate('login',message);
+  }
+  function redirect(kind, code) {
+    if (ended) return;
+    if (!validFlow(flow)) return unavailable();
+    const result = new URLSearchParams();
+    if (kind === 'code' && validHex(code)) result.set('code',code);
+    else if (kind === 'logout' || kind === 'cancel') result.set(kind,'1');
+    else return unavailable();
+    result.set('state',flow.state);
+    ended = true;
+    clearRequest();
+    view('正在返回案例库','请稍候…');
+    location.replace(destinations[flow.site] + '#' + result.toString());
+  }
+  async function request(action, fields = {}) {
+    if (ended || !validFlow(flow)) {
+      unavailable();
+      throw Error('页面已过期，请重新进入。');
+    }
+    const token = session;
+    const headers = {'Content-Type':'application/json'};
+    if (!forms.has(action)) {
+      if (!validHex(token)) throw Error('请先登录。');
+      headers.Authorization = 'Bearer ' + token;
+    }
+    let res, data;
+    try {
+      res = await fetch(endpoint + action, {
+        method:'POST', credentials:'omit', mode:'cors', cache:'no-store', redirect:'error',
+        referrerPolicy:'no-referrer', headers, body:JSON.stringify(fields), signal:AbortSignal.timeout(30000)
+      });
+      data = await res.json();
+    } catch {
+      throw Error('暂时无法连接账号服务，请检查网络后重试。');
+    }
+    if (ended || token !== session) throw Error('登录状态已改变，请重新登录。');
+    if (!res.ok) {
+      if (res.status === 401 && action === 'logout') return {ok:true};
+      if (!forms.has(action) && res.status === 401) login('登录已过期，请重新登录。');
+      throw Error(typeof data?.error === 'string' ? data.error : '操作未完成，请重试。');
+    }
+    return data;
+  }
+  function button(label, run, cls='') {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = cls;
+    el.textContent = label;
+    el.addEventListener('click', async () => {
+      if (busy || ended) return;
+      busy = true;
+      const controls = [...panel.querySelectorAll('button')];
+      controls.forEach(b=>b.disabled=true);
+      try { await run(); }
+      catch (err) {
+        if (!ended && !panel.hidden) {
+          $('message').textContent = err.message || '操作未完成，请重试。';
+          $('message').hidden = false;
+        }
+      } finally {
+        controls.forEach(b=>b.disabled=false);
+        busy = false;
+      }
+    });
+    panel.append(el);
+  }
+  async function logout() {
+    await request('logout');
+    saveSession('');
+    redirect('logout');
+  }
+  async function backToReader() {
+    view('正在返回案例库','正在确认登录状态…');
+    try {
+      const {code} = await request('ticket',{challenge:flow.challenge,site:flow.site});
+      if (!validHex(code)) throw Error('登录信息无效，请重试。');
+      redirect('code',code);
+    } catch (err) {
+      if (ended || !session) return;
+      view('暂时无法返回案例库',me?.email || '',err.message);
+      button('重新进入案例库',backToReader,'primary');
+      button('退出登录',logout,'quiet');
+    }
+  }
+  function openAccount() {
+    if (flow.action === 'change') {
+      window.showGate('change', '当前账号 ' + me.email);
+      return;
+    }
+    const owner = me.role === 'owner';
+    view(owner ? '账号管理' : '我的账号', me.email, owner ? '' : '仅超级管理员可以管理其他账号。');
+    if (owner) button('管理账号与申请',window.openMaAdmin,'primary');
+    button('返回案例库',backToReader,owner ? '' : 'primary');
+    button('退出登录',logout,'quiet');
+    if (owner) window.openMaAdmin();
+  }
+  const validMe = value => typeof value?.id === 'string' && !!value.id && typeof value.email === 'string'
+    && ['owner','user'].includes(value.role);
+
+  async function start() {
+    try {
+      sessionStorage.removeItem('ma:portal:account:v1:new');
+      flow = recover();
+    } catch {}
+    if (!flow) return unavailable();
+    deadline = setTimeout(unavailable, Math.max(0,flow.created + ttl - Date.now()));
+    // Only the explicit login submission or an intentional "return" click can obtain a ticket.
+    window.maApi = (action,fields) => {
+      if (!(forms.has(action) || action === 'change' || (admin.has(action) && me?.role === 'owner'))) {
+        return Promise.reject(Error('当前账号无法执行此操作。'));
+      }
+      return request(action,fields);
+    };
+    window.onMaLogin = async result => {
+      if (ended) return;
+      if (!validHex(result?.token) || !validMe(result.me)) throw Error('登录信息无效，请重试。');
+      saveSession(result.token);
+      me = result.me;
+      if (flow.action === 'change' || flow.action === 'manage') return openAccount();
+      await backToReader();
+    };
+    window.onMaPasswordChanged = () => {
+      saveSession('');
+      redirect('logout');
+    };
+    $('cancel').addEventListener('click', () => {
+      if (!ended && !busy && root.getAttribute('aria-busy') !== 'true') redirect('cancel');
+    });
+    if (forms.has(flow.action)) {
+      window.showGate(flow.action);
+      return;
+    }
+    login(flow.action === 'manage' ? '请重新登录以管理账号。' : '请重新登录以修改密码。');
+  }
+  window.addEventListener('pagehide', () => {
+    ended = true;
+    saveSession('');
+    window.closeMaAdmin();
+    window.hideGate();
+    clearTimeout(deadline);
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  window.addEventListener('hashchange', () => location.reload());
+  start().catch(unavailable);
+})();
+</script>
+</body>
+</html>
