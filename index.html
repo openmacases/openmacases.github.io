@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>并购案例库 · 公开版</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>body{margin:0}#gate,#gate *{box-sizing:border-box}
+#gate [hidden],#gate[hidden]{display:none!important}
+#gate{
+  display:grid;grid-template-columns:minmax(0,52fr) minmax(470px,48fr);min-height:100vh;min-height:100svh;
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;background:white;color:#152843;color-scheme:light;
+}
+#gate :where(h1,h2,p){margin:0}
+#gate .gate-art{
+  position:relative;isolation:isolate;overflow:hidden;padding:clamp(40px,7vh,88px) clamp(40px,6vw,120px);
+  background:radial-gradient(ellipse at 73% 78%,#3673b8 0,transparent 57%),linear-gradient(129deg,#091b35 0%,#113464 67%,#183f75 100%);color:#fff;
+}
+#gate .gate-wordmark{display:flex;align-items:center;gap:16px;font-size:13px;line-height:1;font-weight:600;letter-spacing:.185em;color:#e1edff}
+#gate .gate-wordmark svg{flex:none;display:block}
+#gate .gate-name{position:absolute;top:24.5%;left:clamp(40px,6vw,120px)}
+#gate h1{font-weight:620;font-size:clamp(38px,4.05vw,80px);letter-spacing:.055em;line-height:1.28}
+#gate .gate-name p{margin-top:16px;letter-spacing:.16em;font-size:clamp(16px,1.35vw,23px);color:#c1d8f8}
+#gate .gate-city{display:block;position:absolute;bottom:-1px;left:0;width:100%;height:55%;z-index:-1;pointer-events:none}
+#gate h1 small{display:inline-block;vertical-align:middle;margin-bottom:.42em;padding:.34em .62em;border-radius:6px;border:1px solid #b4d5ff70;color:#e2efff;background:#a3caff16;font-size:clamp(12px,1.02vw,18px);font-weight:550;letter-spacing:.09em;white-space:nowrap}
+#gate .gate-side{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(36px,6vh,68px) clamp(36px,4vw,80px)}
+#gate .gate-box{width:min(100%,396px)}
+#gate h2{font-size:clamp(28px,2.2vw,36px);line-height:1.36;font-weight:680;letter-spacing:.02em}
+#gate .gate-intro{color:#5d7087;margin-top:9px;text-wrap:pretty}
+#gate form{margin-top:32px}
+#gate .gate-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 14px}
+#gate .gate-field{grid-column:1/-1;min-width:0}
+#gate .gate-half{grid-column:span 1}
+#gate label{display:block;font-size:14px;font-weight:600;line-height:1.45;margin:0 0 7px;color:#233954}
+#gate input,#gate button{font:inherit;margin:0;appearance:none;-webkit-appearance:none;transition:background-color .15s,border-color .15s,box-shadow .15s}
+#gate input{display:block;width:100%;min-width:0;color:#142740;background:#fff;border:1px solid #c9d3e1;border-radius:9px;padding:0 14px;height:52px;line-height:normal;font-size:16px}
+#gate input::placeholder{color:#738198;font-size:14px;opacity:1}
+#gate input:hover:not(:disabled){border-color:#8fa6c6}
+#gate input:focus:not(:disabled){outline:none;border-color:#2f69cf;box-shadow:0 0 0 3px #2764d51a}
+#gate input[aria-invalid=true]:not(:disabled){border-color:#b13937}
+#gate input[aria-invalid=true]:focus{box-shadow:0 0 0 3px #b1393720}
+#gate .gate-secret{position:relative}
+#gate .gate-secret input{padding-right:64px}
+#gate button{display:flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:9px;background:none;padding:0 12px;min-height:44px;font-weight:550;cursor:pointer;color:#2059bb}
+#gate button:focus-visible{outline:3px solid #347ae0;outline-offset:3px}
+#gate button:disabled,#gate input:disabled{cursor:default;opacity:.62}
+#gate[aria-busy=true] button:disabled{cursor:progress}
+#gate .gate-reveal{position:absolute;top:50%;transform:translateY(-50%);right:5px;min-height:38px;font-size:14px;border-radius:6px;color:#34557f}
+#gate #gate-submit{margin-top:26px;background:#2059bb;color:white;min-height:52px;font-size:16px;font-weight:600;width:100%;box-shadow:0 2px 4px #1249921f}
+#gate #gate-submit:hover:not(:disabled){background:#154ca8}
+#gate #gate-submit:active:not(:disabled){background:#143e84}
+#gate .gate-actions{display:grid;gap:9px;margin-top:14px;justify-items:center}
+#gate #gate-apply{width:100%;min-height:48px;border:1px solid #c2d3ed}
+#gate #gate-back{width:100%}
+#gate #gate-setup{margin-top:10px;min-height:32px;color:#66768d;font-weight:450;font-size:13px}
+#gate .gate-reveal:hover:not(:disabled),#gate .gate-actions button:hover:not(:disabled){background:#eff4fb;color:#174fba}
+#gate #gate-error,#gate #gate-message{margin-top:14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#gate #gate-error{color:#a42a2a}
+#gate #gate-message{padding:12px 14px;border-radius:8px;color:#215391;background:#eff5ff}
+#gate #gate-message[data-success=true]{color:#155947;background:#eaf7f2}
+#gate #gate-help,#gate #gate-privacy{margin-top:10px;color:#5f7189;font-size:13px;line-height:1.6}
+#gate #gate-error:not([hidden])+#gate-submit{margin-top:14px}
+#gate:not([data-step=login]) form{margin-top:22px}
+#gate:not([data-step=login]) .gate-fields{row-gap:14px}
+#gate:not([data-step=login]) input{height:46px}
+#gate:not([data-step=login]) #gate-submit{margin-top:18px;min-height:48px}
+#gate:not([data-step=login]) .gate-actions{margin-top:6px}
+@media(max-width:880px){
+  #gate{display:flex;flex-direction:column}
+  #gate .gate-art{min-height:clamp(148px,23vh,214px);padding:clamp(24px,5vw,38px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+  #gate .gate-name{position:static}
+  #gate .gate-name p{display:none}
+  #gate .gate-wordmark{font-size:10px;gap:10px;letter-spacing:.16em}
+  #gate .gate-wordmark svg{width:30px;height:26px}
+  #gate h1{font-size:clamp(28px,7vw,40px)}
+  #gate .gate-city{height:96%;width:55%;left:auto;right:-7%;opacity:.74}
+  #gate .gate-side{align-items:start;padding:clamp(32px,6vh,64px) clamp(22px,6vw,44px) max(28px,env(safe-area-inset-bottom))}
+  #gate h2{font-size:25px}
+  #gate form{margin-top:26px}
+  #gate .gate-intro{font-size:14px;margin-top:6px}
+  #gate:not([data-step=login]) .gate-art{min-height:105px;gap:8px;padding-block:16px}
+  #gate:not([data-step=login]) .gate-side{padding-block:24px max(20px,env(safe-area-inset-bottom))}
+  #gate:not([data-step=login]) .gate-fields{row-gap:12px}
+}
+@media(max-width:880px) and (max-height:730px){
+  #gate .gate-art{min-height:106px;gap:8px;padding-block:16px}
+  #gate .gate-wordmark{font-size:9px}
+  #gate .gate-wordmark svg{width:23px;height:20px}
+  #gate h1{font-size:26px}
+  #gate .gate-side{padding-block:25px}
+  #gate form{margin-top:20px}
+  #gate #gate-submit{margin-top:20px}
+}
+@media(max-width:370px){
+  #gate .gate-side{padding-inline:18px}
+  #gate .gate-half{grid-column:1/-1}
+}
+@media(min-width:881px) and (max-height:780px){
+  #gate .gate-name{top:23%}
+  #gate h1{font-size:clamp(36px,6.6vh,52px)}
+  #gate .gate-name p{font-size:16px;margin-top:10px}
+  #gate .gate-side{padding-block:25px}
+  #gate[data-step=apply] .gate-fields{row-gap:11px}
+}
+@media(prefers-reduced-motion:reduce){#gate input,#gate button{transition:none}}
+
+#gate .gate-box{width:min(100%,430px)}
+#gate h2{letter-spacing:normal;font-size:clamp(25px,2.1vw,34px);line-height:1.5}
+#gate .gate-intro{font-size:16px;line-height:1.9;margin-top:16px;color:#4b6282}
+#gate .url{font:600 15px/1.4 ui-monospace,monospace;color:#2059bb;letter-spacing:.015em;margin-bottom:16px}
+#gate .note{font-size:15px;border-top:1px solid #d6dfe8;margin-top:30px;padding-top:20px;line-height:1.9;color:#425a7e}
+</style></head><body><main><section id="gate" aria-labelledby="gate-title">
+  <section class="gate-art">
+    <div class="gate-wordmark" aria-hidden="true">
+      <svg width="43" height="37" viewBox="0 0 40 34" fill="none">
+        <path d="M0 30 12 4h7L7 30Z" fill="#fff"/>
+        <path d="m11.2 30 12-26H30L18 30Z" fill="#82baff"/>
+        <path d="m27.2 19.8 4.2-9 8.6 19.2h-8.1Z" fill="#fff"/>
+      </svg>
+      <span>M&amp;A CASE LIBRARY</span>
+    </div>
+    <div class="gate-name">
+      <h1 id="gate-title">并购案例库 <small>公开版</small></h1>
+      <p>案例研究　交易对照　创新图谱</p>
+    </div>
+    <svg class="gate-city" viewBox="0 0 800 552" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ga-lit" x1="0" x2=".7" y1="0" y2=".95">
+          <stop stop-color="#437cc0"/><stop offset=".57" stop-color="#1e4a85"/><stop offset="1" stop-color="#0f305c"/>
+        </linearGradient>
+        <linearGradient id="ga-dark" x1="0" y1="0" x2="1" y2=".7">
+          <stop stop-color="#0f325f"/><stop offset="1" stop-color="#071c3a"/>
+        </linearGradient>
+        <linearGradient id="ga-light" x1="0" x2="1" y1="0" y2=".42">
+          <stop stop-color="#cee7ff" stop-opacity=".28"/><stop offset="1" stop-color="#6aafff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="ga-fog" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#0a1d37" stop-opacity="0"/><stop offset="1" stop-color="#071932" stop-opacity=".74"/>
+        </linearGradient>
+        <pattern id="ga-grid" patternUnits="userSpaceOnUse" width="42" height="25">
+          <path d="M.6 0V25M14 0V25M28 0V25M0 1H42" stroke="#b7deff" stroke-opacity=".36" stroke-width="1.15"/>
+          <path d="M0 4H42" stroke="#011a3c" stroke-opacity=".45" stroke-width="4"/>
+        </pattern>
+        <pattern id="ga-fin" patternUnits="userSpaceOnUse" width="16" height="25">
+          <path d="M.5 0V25M3 0V25" stroke="#acd9ff" stroke-opacity=".49"/>
+          <path d="M4 0V25" stroke="#051c3f" stroke-opacity=".48" stroke-width="3"/>
+          <path d="M4 .5H16" stroke="#acd9ff" stroke-opacity=".24"/>
+        </pattern>
+      </defs>
+      <g fill="none" stroke="#86b5f4" stroke-width="1" stroke-opacity=".22">
+        <path d="M-10 240 789 -45M-80 74 846 501M50 552 833 212M130 36 50 552M539 -12 598 552M772 124 803 138"/>
+        <path d="M272 552V82M0 132H800M0 276H800M598 -12V552" stroke-dasharray="2 7"/>
+      </g>
+      <g opacity=".43">
+        <path d="M164 552V321L298 249 451 299V552Z" fill="#2d609d"/>
+        <path d="M298 249 451 299V552H298Z" fill="#082750"/>
+        <path d="M171 317 298 249 440 295M298 249V552" stroke="#96c7ff" fill="none"/>
+        <rect width="134" height="320" transform="matrix(-1 .535 0 1 298 249)" fill="url(#ga-grid)"/>
+      </g>
+      <g transform="matrix(-1 .46 -.18 1 143 111)">
+        <rect width="220" height="480" fill="url(#ga-lit)"/>
+        <rect width="220" height="480" fill="url(#ga-fin)"/>
+      </g>
+      <g transform="matrix(1 .42 -.18 1 143 111)">
+        <rect width="166" height="480" fill="url(#ga-dark)"/>
+        <rect width="166" height="480" fill="url(#ga-grid)" opacity=".56"/>
+        <path d="M0 480V0H166V480" stroke="#92bcfa" stroke-width="1.3" fill="none"/>
+      </g>
+      <g transform="matrix(-1 .41 .12 1 554 21)">
+        <rect width="239" height="582" fill="url(#ga-lit)"/>
+        <path d="M0 0H239V150L0 432Z" fill="url(#ga-light)"/>
+        <rect width="239" height="582" fill="url(#ga-grid)"/>
+        <path d="M0 0H239V582M0 8H231V582" fill="none" stroke="#b1d8ff" stroke-width="1.6"/>
+        <path d="M6 0V582M113 0V582M121 0V582" stroke="#b1d8ff" stroke-opacity=".6"/>
+      </g>
+      <g transform="matrix(1 .46 .12 1 554 21)">
+        <rect width="280" height="582" fill="url(#ga-dark)"/>
+        <rect width="280" height="582" fill="url(#ga-fin)" opacity=".72"/>
+        <path d="M0 582V0H280M6 582V8H280" stroke="#9bd4ff" stroke-width="1.3" fill="none"/>
+      </g>
+      <g transform="matrix(-1 .44 .17 1 747 310)">
+        <rect width="308" height="290" fill="url(#ga-dark)"/>
+        <rect width="308" height="290" fill="url(#ga-fin)"/>
+        <path d="M0 0H308V290" stroke="#9bd4ff" stroke-width="1.3" fill="none"/>
+      </g>
+      <g transform="matrix(1 .47 .17 1 747 310)">
+        <rect width="130" height="290" fill="#071a34"/>
+        <rect width="130" height="290" fill="url(#ga-grid)"/>
+      </g>
+      <rect y="255" width="800" height="300" fill="url(#ga-fog)"/>
+    </svg>
+  </section>
+  <section class="gate-side"><div class="gate-box">
+<p class="url">openmacases.github.io</p>
+<h2>并购案例库已启用新网址</h2>
+<p class="gate-intro">从 A 股并购公告出发，查阅交易方案、对照相似案例，了解创新条款的具体安排。</p>
+<p class="note">独立认证页正在接入，登录和申请暂未开放。已有账号会保留，无需重新注册。</p>
+</div></section></section></main></body></html>
