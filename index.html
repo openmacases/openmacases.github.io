@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yJeSysJpkRvYAX81upaC3yFJ6lWSYvGRdIRneXioQSU=' 'sha256-iHnUTiKoWaSZAfIhNF4YThIgKH6FfIhQfFe4gHL4lX4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://qoknunszzucxoqrwmbuw.supabase.co/functions/v1/ma-portal/; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<title>并购案例库 · 公开版</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sD1xb+mRwvuMlTz5uWrraG3F2RRJ/j/XIKl/Dtl1efQ=' 'sha256-0vtO0T6HVRQnTMtB+nRBuo6+4w2JQuO1/HJHaSZu65k='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://qoknunszzucxoqrwmbuw.supabase.co/functions/v1/ma-portal/; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>并购案例库 · 订阅版</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>:root{--ink:#101f3c;--blue:#245bf2;--muted:#60708b;--line:#dde4ed;--pale:#eff5ff;--max:1280px;--head:78px;--page:92px;--font:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif}
 *{box-sizing:border-box}
@@ -1172,7 +1172,7 @@ body[data-mode=show] .in-tags{margin-bottom:17px}
       <span>M&amp;A CASE LIBRARY</span>
     </div>
     <div class="gate-name">
-      <h1 id="gate-title">并购案例库 <small>公开版</small></h1>
+      <h1 id="gate-title">并购案例库 <small>订阅版</small></h1>
       <p>案例研究　交易对照　创新图谱</p>
     </div>
     <svg class="gate-city" viewBox="0 0 800 552" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -1264,7 +1264,7 @@ body[data-mode=show] .in-tags{margin-bottom:17px}
 
 <div id="maWorkspace" hidden>
 <header class="top" id="mast"><div class="frame head">
-<button class="brand" data-act="home" aria-label="并购案例库，打开首页"><svg width="37" height="35" viewBox="0 0 40 38" aria-hidden="true"><path fill="#1937ab" d="M1 10 15 2l10 6-14 8v13L1 23z"/><path fill="#2460ee" d="m12 17 14-8 11 6-15 9v12l-10-6z"/><path fill="#83baff" d="m23 25 14-8v9l-14 9z"/></svg><strong>并购案例库</strong><span class="edition">公开版</span></button>
+<button class="brand" data-act="home" aria-label="并购案例库，打开首页"><svg width="37" height="35" viewBox="0 0 40 38" aria-hidden="true"><path fill="#1937ab" d="M1 10 15 2l10 6-14 8v13L1 23z"/><path fill="#2460ee" d="m12 17 14-8 11 6-15 9v12l-10-6z"/><path fill="#83baff" d="m23 25 14-8v9l-14 9z"/></svg><strong>并购案例库</strong><span class="edition">订阅版</span></button>
 <nav id="mainnav" aria-label="主要功能"></nav>
 <div class="tools" id="tools"></div></div></header>
 <main class="frame" id="main" tabindex="-1"></main><footer id="foot"></footer>
@@ -1318,7 +1318,7 @@ SOFTWARE.
 </div>
 <script>(() => {
   'use strict';
-  const cfg = {"auth": "https://openmacases.github.io", "path": "/account.html", "site": "new", "base": "https://openmacases.github.io/", "readerHash": "iHnUTiKoWaSZAfIhNF4YThIgKH6FfIhQfFe4gHL4lX4="};
+  const cfg = {"auth": "https://openmacases.github.io", "path": "/account.html", "site": "new", "base": "https://openmacases.github.io/", "readerHash": "0vtO0T6HVRQnTMtB+nRBuo6+4w2JQuO1/HJHaSZu65k=", "oldEdition": "\u516c\u5f00\u7248"};
   const endpoint = 'https://qoknunszzucxoqrwmbuw.supabase.co/functions/v1/ma-portal/';
   const key = 'openmacases:reader:v3:' + cfg.site;
   const flowKey = key + ':flow';
@@ -1504,7 +1504,8 @@ SOFTWARE.
     const res = await request('assets');
     const buf = Uint8Array.from(atob(res.bundle), x => x.charCodeAt(0));
     const raw = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-    const {reader,data} = JSON.parse(raw);
+    const {reader: source,data} = JSON.parse(raw);
+    const reader = source.replaceAll(cfg.oldEdition, '订阅版');
     const digest = await sha256(reader);
     if (btoa(String.fromCharCode(...digest)) !== cfg.readerHash || !Array.isArray(data?.base)) {
       throw Error('平台已更新，请刷新后重新登录。');
